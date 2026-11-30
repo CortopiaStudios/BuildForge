@@ -125,7 +125,7 @@ namespace BuildForge.Editor.Core
         static IEnumerable<Enum> BuildConfigurationValues(VariantBuildConfiguration c) => new Enum[] {
             c.AutoconnectProfiler, c.DeepProfilingSupport, c.ScriptDebugging, c.WaitForManagedDebugger,
             c.CppCompilerConfiguration, c.Il2CppCodeGeneration, c.Il2CppStacktraceInformation,
-            c.ManagedStrippingLevel, c.StripEngineCode, c.Compression, c.LinkTimeOptimization, c.DebugSymbols
+            c.ManagedStrippingLevel, c.StripEngineCode, c.OptimizeMeshData, c.Compression, c.LinkTimeOptimization, c.DebugSymbols
         };
 
         static (string label, VariantOverride value)[] DevelopmentOptions(VariantBuildConfiguration c) => new[] {
@@ -162,6 +162,7 @@ namespace BuildForge.Editor.Core
             Add("IL2CPP Stacktrace Information", c.Il2CppStacktraceInformation);
             Add("Managed Stripping Level", c.ManagedStrippingLevel);
             Add("Strip Engine Code", c.StripEngineCode);
+            Add("Optimize Mesh Data", c.OptimizeMeshData);
             Add("Compression Method", c.Compression, "m_CompressionType");
             Add("Link Time Optimization", c.LinkTimeOptimization, "m_LinkTimeOptimization");
             Add("Debug Symbols", c.DebugSymbols, "m_DebugSymbolLevel");

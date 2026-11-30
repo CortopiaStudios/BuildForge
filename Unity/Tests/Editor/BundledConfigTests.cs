@@ -162,7 +162,7 @@ namespace BuildForge.Tests.Editor
             Expect("BuildVariantRule", "{\"variant\":\"\",\"developmentBuild\":0,\"markProductName\":0,\"scriptingDefines\":[],\"version\":\"\"," +
                 "\"buildConfiguration\":{\"autoconnectProfiler\":0,\"deepProfilingSupport\":0,\"scriptDebugging\":0,\"waitForManagedDebugger\":0," +
                 "\"cppCompilerConfiguration\":0,\"il2CppCodeGeneration\":0,\"il2CppStacktraceInformation\":0,\"managedStrippingLevel\":0," +
-                "\"stripEngineCode\":0,\"compression\":0,\"linkTimeOptimization\":0,\"debugSymbols\":0}}",
+                "\"stripEngineCode\":0,\"optimizeMeshData\":0,\"compression\":0,\"linkTimeOptimization\":0,\"debugSymbols\":0}}",
                 JsonUtility.ToJson(new BuildVariantRule()));
 
             foreach (var (assemblyName, typeName, _, defaults) in Configs)
