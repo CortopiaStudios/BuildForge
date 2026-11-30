@@ -74,6 +74,8 @@ namespace BuildForge.Editor.Configuration
         [SerializeField] VariantStrippingLevel managedStrippingLevel;
         [Tooltip("Player Settings > Strip Engine Code (IL2CPP only).")]
         [SerializeField] VariantOverride stripEngineCode;
+        [Tooltip("Player Settings > Optimize Mesh Data.")]
+        [SerializeField] VariantOverride optimizeMeshData;
 
         [Header("Build Output")]
         [Tooltip("Build Profile > Compression Method.")]
@@ -93,6 +95,7 @@ namespace BuildForge.Editor.Configuration
         public VariantStacktraceInformation Il2CppStacktraceInformation { get => il2CppStacktraceInformation; set => il2CppStacktraceInformation = value; }
         public VariantStrippingLevel ManagedStrippingLevel { get => managedStrippingLevel; set => managedStrippingLevel = value; }
         public VariantOverride StripEngineCode { get => stripEngineCode; set => stripEngineCode = value; }
+        public VariantOverride OptimizeMeshData { get => optimizeMeshData; set => optimizeMeshData = value; }
         public VariantCompression Compression { get => compression; set => compression = value; }
         public VariantLinkTimeOptimization LinkTimeOptimization { get => linkTimeOptimization; set => linkTimeOptimization = value; }
         public VariantDebugSymbols DebugSymbols { get => debugSymbols; set => debugSymbols = value; }

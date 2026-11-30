@@ -39,7 +39,7 @@ namespace BuildForge.Tests.Editor
             {
                 "Autoconnect Profiler", "Deep Profiling Support", "Script Debugging", "Wait For Managed Debugger",
                 "C++ Compiler Configuration", "IL2CPP Code Generation", "IL2CPP Stacktrace Information",
-                "Managed Stripping Level", "Strip Engine Code",
+                "Managed Stripping Level", "Strip Engine Code", "Optimize Mesh Data",
                 "Compression Method", "Link Time Optimization", "Debug Symbols",
             }, labels);
         }
@@ -169,6 +169,7 @@ namespace BuildForge.Tests.Editor
                     c.CppCompilerConfiguration = VariantCppCompilerConfiguration.Master;
                     c.Il2CppStacktraceInformation = VariantStacktraceInformation.MethodFileLineNumber;
                     c.StripEngineCode = VariantOverride.Disabled;
+                    c.OptimizeMeshData = VariantOverride.Enabled;
                     c.Compression = VariantCompression.LZ4;
                     c.LinkTimeOptimization = VariantLinkTimeOptimization.Thin;
                     c.DebugSymbols = VariantDebugSymbols.Full;
@@ -178,6 +179,7 @@ namespace BuildForge.Tests.Editor
                     "C++ Compiler Configuration: Master",
                     "IL2CPP Stacktrace Information: Method Name, File Name, and Line Number",
                     "Strip Engine Code: Disabled",
+                    "Optimize Mesh Data: Enabled",
                     "Compression Method: LZ4"
                 }, BuildVariants.DescribeBuildConfiguration(rule, profile));
                 CollectionAssert.IsEmpty(BuildVariants.DescribeBuildConfiguration(null, profile));
@@ -221,6 +223,7 @@ namespace BuildForge.Tests.Editor
             var stacktrace = PlayerSettings.GetIl2CppStacktraceInformation(target);
             var stripping = PlayerSettings.GetManagedStrippingLevel(target);
             var stripEngineCode = PlayerSettings.stripEngineCode;
+            var optimizeMeshData = PlayerSettings.stripUnusedMeshComponents;
             var snapshot = new VariantPlayerSettings.Snapshot { Target = target };
             try
             {
@@ -234,7 +237,8 @@ namespace BuildForge.Tests.Editor
                         ? VariantStacktraceInformation.MethodFileLineNumber : VariantStacktraceInformation.MethodOnly,
                     ManagedStrippingLevel = stripping == ManagedStrippingLevel.High
                         ? VariantStrippingLevel.Low : VariantStrippingLevel.High,
-                    StripEngineCode = stripEngineCode ? VariantOverride.Disabled : VariantOverride.Enabled
+                    StripEngineCode = stripEngineCode ? VariantOverride.Disabled : VariantOverride.Enabled,
+                    OptimizeMeshData = optimizeMeshData ? VariantOverride.Disabled : VariantOverride.Enabled
                 };
                 VariantPlayerSettings.Apply(configuration, snapshot);
                 Assert.IsTrue(snapshot.Changed);
@@ -243,6 +247,7 @@ namespace BuildForge.Tests.Editor
                 Assert.That(PlayerSettings.GetIl2CppStacktraceInformation(target), Is.Not.EqualTo(stacktrace));
                 Assert.That(PlayerSettings.GetManagedStrippingLevel(target), Is.Not.EqualTo(stripping));
                 Assert.That(PlayerSettings.stripEngineCode, Is.Not.EqualTo(stripEngineCode));
+                Assert.That(PlayerSettings.stripUnusedMeshComponents, Is.Not.EqualTo(optimizeMeshData));
 
                 VariantPlayerSettings.Restore(snapshot);
                 Assert.That(PlayerSettings.GetIl2CppCompilerConfiguration(target), Is.EqualTo(compiler));
@@ -250,6 +255,7 @@ namespace BuildForge.Tests.Editor
                 Assert.That(PlayerSettings.GetIl2CppStacktraceInformation(target), Is.EqualTo(stacktrace));
                 Assert.That(PlayerSettings.GetManagedStrippingLevel(target), Is.EqualTo(stripping));
                 Assert.That(PlayerSettings.stripEngineCode, Is.EqualTo(stripEngineCode));
+                Assert.That(PlayerSettings.stripUnusedMeshComponents, Is.EqualTo(optimizeMeshData));
                 // Not only the same values: no entry the maps didn't have, so ProjectSettings.asset is unchanged.
                 for (var i = 0; i < maps.Length; i++)
                     CollectionAssert.AreEqual(serializedBefore[i], VariantPlayerSettings.ReadMap(SerializedPlayerSettings(), maps[i]), maps[i]);

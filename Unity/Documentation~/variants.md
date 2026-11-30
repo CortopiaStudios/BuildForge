@@ -103,7 +103,7 @@ A rule's **Build Configuration** sets Unity build settings for the variant's bui
 |---|---|---|
 | Development | Autoconnect Profiler, Deep Profiling Support, Script Debugging, Wait For Managed Debugger | The Build Profile |
 | IL2CPP | C++ Compiler Configuration, IL2CPP Code Generation, IL2CPP Stacktrace Information | Player Settings > Other Settings |
-| Stripping | Managed Stripping Level, Strip Engine Code | Player Settings > Other Settings |
+| Stripping | Managed Stripping Level, Strip Engine Code, Optimize Mesh Data | Player Settings > Other Settings |
 | Build Output | Compression Method | The Build Profile |
 | Build Output, Android only | Link Time Optimization, Debug Symbols (the level) | The Android Build Profile |
 

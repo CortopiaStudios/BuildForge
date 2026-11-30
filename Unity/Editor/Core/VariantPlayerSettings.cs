@@ -27,8 +27,9 @@ namespace BuildForge.Editor.Core
             internal NamedBuildTarget Target;
             internal readonly Dictionary<string, List<(string key, int value)>> Maps = new();
             internal bool? StripEngineCode;
+            internal bool? OptimizeMeshData;
 
-            internal bool Changed => Maps.Count > 0 || StripEngineCode != null;
+            internal bool Changed => Maps.Count > 0 || StripEngineCode != null || OptimizeMeshData != null;
         }
 
         /// <summary>Sets the rule's values that differ from the current ones for <paramref name="snapshot"/>'s target, recording each in it first.</summary>
@@ -67,6 +68,12 @@ namespace BuildForge.Editor.Core
                 snapshot.StripEngineCode = PlayerSettings.stripEngineCode;
                 PlayerSettings.stripEngineCode = configuration.StripEngineCode == VariantOverride.Enabled;
             }
+            if (configuration.OptimizeMeshData != VariantOverride.Inherit
+                && PlayerSettings.stripUnusedMeshComponents != (configuration.OptimizeMeshData == VariantOverride.Enabled))
+            {
+                snapshot.OptimizeMeshData = PlayerSettings.stripUnusedMeshComponents;
+                PlayerSettings.stripUnusedMeshComponents = configuration.OptimizeMeshData == VariantOverride.Enabled;
+            }
         }
 
         internal static void Restore(Snapshot snapshot)
@@ -81,6 +88,8 @@ namespace BuildForge.Editor.Core
             }
             if (snapshot.StripEngineCode != null)
                 PlayerSettings.stripEngineCode = snapshot.StripEngineCode.Value;
+            if (snapshot.OptimizeMeshData != null)
+                PlayerSettings.stripUnusedMeshComponents = snapshot.OptimizeMeshData.Value;
         }
 
         /// <summary>
