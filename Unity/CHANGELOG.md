@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.9] - 2026-11-30
+
 ### Added
 - A variant rule's Build Configuration can set Player Settings > Optimize Mesh Data, in the Stripping group: set for the variant's builds and restored afterwards like Strip Engine Code. Inherit, the default, keeps the profile's own value
 
